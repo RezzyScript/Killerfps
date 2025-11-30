@@ -1,0 +1,511 @@
+--== INICIO DEL KEY SYSTEM ==--
+
+local KEY = "RezzyScripts"
+local KEY_STORED = nil
+local DISCORD_LINK = "https://discord.gg/rezzyscritps"
+
+-- Variables de servicio al inicio para que el Key System funcione
+local function get_service(s)
+    local ok, svc = pcall(function() return game:GetService(s) end)
+    return ok and svc or nil
+end
+
+local Players = get_service("Players")
+local LP = Players.LocalPlayer
+
+if not LP then
+    return
+end
+
+-- Función para copiar al portapapeles (funciona solo en algunos exploits)
+local function copyToClipboard(text)
+    local suc, err = pcall(function()
+        if setclipboard then
+            setclipboard(text)
+            return true
+        end
+        return false
+    end)
+    return suc and err
+end
+
+-- GUI del Key System
+local keyGui = Instance.new("ScreenGui")
+keyGui.Name = "RezzyKeySystem"
+keyGui.Parent = LP.PlayerGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 180)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -90)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BackgroundTransparency = 0.1
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = keyGui
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 15)
+
+-- Título
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 40)
+titleLabel.Position = UDim2.new(0, 0, 0, 10)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "🔑 Rezzy Key System"
+titleLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+titleLabel.Font = Enum.Font.Bangers
+titleLabel.TextSize = 28
+titleLabel.Parent = mainFrame
+
+-- Input de la Key
+local keyInput = Instance.new("TextBox")
+keyInput.Size = UDim2.new(0.8, 0, 0, 35)
+keyInput.Position = UDim2.new(0.5, -120, 0, 60)
+keyInput.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+keyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyInput.Text = "Introduce la clave aquí..."
+keyInput.PlaceholderText = "RezzyScripts"
+keyInput.Font = Enum.Font.GothamBold
+keyInput.TextSize = 16
+keyInput.Parent = mainFrame
+Instance.new("UICorner", keyInput).CornerRadius = UDim.new(0, 8)
+
+-- Botón Get Key (Copia el link)
+local getKeyBtn = Instance.new("TextButton")
+getKeyBtn.Size = UDim2.new(0.4, -10, 0, 40)
+getKeyBtn.Position = UDim2.new(0.1, 0, 0, 120)
+getKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+getKeyBtn.Text = "Get Key"
+getKeyBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
+getKeyBtn.Font = Enum.Font.Bangers
+getKeyBtn.TextSize = 20
+getKeyBtn.Parent = mainFrame
+Instance.new("UICorner", getKeyBtn).CornerRadius = UDim.new(0, 10)
+
+getKeyBtn.MouseButton1Click:Connect(function()
+    local copied = copyToClipboard(DISCORD_LINK)
+    if copied then
+        getKeyBtn.Text = "¡Link Copiado!"
+    else
+        getKeyBtn.Text = "https://discord.gg/rezzyscritps"
+    end
+    task.wait(2)
+    getKeyBtn.Text = "Get Key"
+end)
+
+-- Botón Redeem Key (Desbloquea el script)
+local redeemBtn = Instance.new("TextButton")
+redeemBtn.Size = UDim2.new(0.4, -10, 0, 40)
+redeemBtn.Position = UDim2.new(0.5, 10, 0, 120)
+redeemBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+redeemBtn.Text = "Redeem Key"
+redeemBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
+redeemBtn.Font = Enum.Font.Bangers
+redeemBtn.TextSize = 20
+redeemBtn.Parent = mainFrame
+Instance.new("UICorner", redeemBtn).CornerRadius = UDim.new(0, 10)
+
+-- Función para ejecutar el script real
+local function execute_rezzy_script()
+    keyGui:Destroy() -- Cierra la GUI del Key System
+    
+    --== COMIENZA EL SCRIPT ORIGINAL ==--
+    
+    local UIS = get_service("UserInputService")
+    local RS = get_service("RunService")
+    local workspace = get_service("Workspace")
+    local Lighting = get_service("Lighting")
+
+    -- 🧹 ANTI-LAG OPTIMIZADO
+    -- By ServerHeavysZz
+
+    -- 🧠 FPS Boost seguro
+    Lighting.GlobalShadows = false
+    Lighting.FogEnd = 1000
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+    -- 🧹 Limpieza visual local (solo tu personaje)
+    local function cleanLocalCharacter(char)
+        for _, item in ipairs(char:GetChildren()) do
+            if item:IsA("Accessory") or item:IsA("Hat") or item:IsA("ShirtGraphic") or item:IsA("Shirt") or item:IsA("Pants") or item:IsA("CharacterMesh") then
+                item:Destroy()
+            end
+        end
+    end
+
+    -- Aplicar limpieza al character actual y futuro
+    if LP.Character then
+        cleanLocalCharacter(LP.Character)
+    end
+
+    LP.CharacterAdded:Connect(function(char)
+        task.wait(0.1)
+        cleanLocalCharacter(char)
+    end)
+
+    -- 🧹 Limpieza global (AntiLag para todos los jugadores y clones)
+    task.spawn(function()
+        while true do
+            for _, model in ipairs(workspace:GetChildren()) do
+                if model:IsA("Model") and model:FindFirstChildOfClass("Humanoid") then
+                    for _, item in ipairs(model:GetChildren()) do
+                        if item:IsA("Accessory") or item:IsA("Hat") or item:IsA("CharacterMesh")
+                        or item:IsA("Shirt") or item:IsA("Pants") or item:IsA("ShirtGraphic")
+                        or item:IsA("Face") then
+                            item:Destroy()
+                        end
+                    end
+                end
+            end
+            task.wait(0.3)
+        end
+    end)
+    ----------------------------------------------------------
+    -- ICONOS DE REAPERTURA
+    ----------------------------------------------------------
+    local reopenGui = LP.PlayerGui:FindFirstChild("FPS_Reopen") or Instance.new("ScreenGui")
+    reopenGui.Name = "FPS_Reopen"
+    reopenGui.Parent = LP.PlayerGui
+
+    local reopenButton = Instance.new("TextButton")
+    reopenButton.Size = UDim2.new(0, 60, 0, 30)
+    reopenButton.Position = UDim2.new(0, 10, 0, 250)
+    reopenButton.BackgroundColor3 = Color3.fromRGB(0,0,0)
+    reopenButton.BackgroundTransparency = 0.4
+    reopenButton.TextColor3 = Color3.fromRGB(255,0,0)
+    reopenButton.Text = "FPS"
+    reopenButton.Font = Enum.Font.Bangers
+    reopenButton.TextSize = 16
+    reopenButton.Visible = false
+    reopenButton.Parent = reopenGui
+    Instance.new("UICorner", reopenButton).CornerRadius = UDim.new(0,10)
+
+    ----------------------------------------------------------
+    -- MENU Rezzy Hub
+    ----------------------------------------------------------
+    local guiFPS = LP.PlayerGui:FindFirstChild("FPS_Devourer_Menu") or Instance.new("ScreenGui")
+    guiFPS.Name = "FPS_Devourer_Menu"
+    guiFPS.Parent = LP.PlayerGui
+
+    local frameFPS = Instance.new("Frame")
+    frameFPS.Size = UDim2.new(0, 260, 0, 220)
+    frameFPS.Position = UDim2.new(0, 50, 0, 60)
+    frameFPS.BackgroundColor3 = Color3.fromRGB(0,0,0)
+    frameFPS.BackgroundTransparency = 0.25
+    frameFPS.Active = true
+    frameFPS.Parent = guiFPS
+    Instance.new("UICorner", frameFPS).CornerRadius = UDim.new(0,12)
+
+    -- Hacer frame draggable
+    frameFPS.Draggable = true
+    frameFPS.Selectable = true
+
+    -- Título
+    local titleFPS = Instance.new("TextLabel", frameFPS)
+    titleFPS.Size = UDim2.new(1,0,0,40)
+    titleFPS.Position = UDim2.new(0,0,0,10)
+    titleFPS.BackgroundTransparency = 1
+    titleFPS.Text = "Rezzy Hub"
+    titleFPS.TextColor3 = Color3.fromRGB(255,0,0)
+    titleFPS.Font = Enum.Font.Bangers
+    titleFPS.TextSize = 26
+    titleFPS.TextStrokeTransparency = 0
+    titleFPS.ZIndex = 1
+
+    -- Botón cerrar
+    local closeFPS = Instance.new("TextButton", frameFPS)
+    closeFPS.Size = UDim2.new(0, 40, 0, 28)
+    closeFPS.Position = UDim2.new(1, -45, 0, 10)
+    closeFPS.BackgroundColor3 = Color3.fromRGB(0,0,0)
+    closeFPS.BackgroundTransparency = 0.3
+    closeFPS.Text = "X"
+    closeFPS.TextColor3 = Color3.fromRGB(255,0,0)
+    closeFPS.Font = Enum.Font.Bangers
+    closeFPS.TextSize = 20
+    Instance.new("UICorner", closeFPS).CornerRadius = UDim.new(0,8)
+
+    closeFPS.MouseButton1Click:Connect(function()
+        frameFPS.Visible = false
+        reopenButton.Visible = true
+    end)
+    reopenButton.MouseButton1Click:Connect(function()
+        frameFPS.Visible = true
+        reopenButton.Visible = false
+    end)
+
+    ----------------------------------------------------------
+    -- BOTONES DEL MENU
+    ----------------------------------------------------------
+    local function createButton(text, posY)
+        local btn = Instance.new("TextButton")
+        btn.Size = UDim2.new(1, -20, 0, 45)
+        btn.Position = UDim2.new(0, 10, 0, posY)
+        btn.BackgroundColor3 = Color3.fromRGB(20,20,20)
+        btn.BackgroundTransparency = 0.25
+        btn.Text = text
+        btn.TextColor3 = Color3.fromRGB(255,0,0)
+        btn.Font = Enum.Font.Bangers
+        btn.TextSize = 22
+        Instance.new("UICorner", btn).CornerRadius = UDim.new(0,10)
+        btn.Parent = frameFPS
+        return btn
+    end
+
+    local autoBtn = createButton("Auto Equip: OFF", 60)
+    local speedBtn = createButton("Speed Boost: OFF", 120)
+    local espBtn   = createButton("ESP: OFF", 180)
+
+    ----------------------------------------------------------
+    -- AUTO EQUIP + QUANTUM CLONER + SLAPS
+    ----------------------------------------------------------
+    local TARGET_TOOLS = { ["Dark Matter Slap"] = true, 
+["Laser Gun"] = true,
+["Blackhole Slap"] = true,
+["Flying Carpet"] = true,
+["Glitched Slap"] = true, ["Laser Cape"] = true, ["Medusa's Head"] = true, ["Rage Table"] = true, ["Boogie Bomb"] = true, ["Nuclear Slap"] = true, ["Flame Slap"] = true, ["Dark Matter Slap"] = true, ["Galaxy Slap"] = true, ["Invisibility Cloak"] = true }
+    local AUTO_EQUIP_ACTIVE = false
+    local FLAT_MATERIAL = Enum.Material.SmoothPlastic
+
+    autoBtn.MouseButton1Click:Connect(function()
+        AUTO_EQUIP_ACTIVE = true
+        autoBtn.Text = "Auto Equip: ON"
+        task.spawn(function()
+            task.wait(1)
+            AUTO_EQUIP_ACTIVE = false
+            autoBtn.Text = "Auto Equip: OFF"
+        end)
+    end)
+
+    ----------------------------------------------------------
+    -- SISTEMA COMPLETO DE HIDE CLONES Y AVATAR
+    ----------------------------------------------------------
+    local detectedClones = {}
+
+    local function hideAvatar(char)
+        if not char then return end
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("Accessory") or part:IsA("Accoutrement") then
+                part:Destroy()
+            elseif part:IsA("Shirt") or part:IsA("Pants") or part:IsA("ShirtGraphic") then
+                part:Destroy()
+            elseif part:IsA("Decal") then
+                part.Texture = ""
+            elseif part:IsA("BasePart") then
+                part.Material = FLAT_MATERIAL
+                part.Color = Color3.fromRGB(255,255,255)
+            end
+        end
+        if not char:FindFirstChild("_HiddenConnection") then
+            char.DescendantAdded:Connect(function(part)
+                if part:IsA("Accessory") or part:IsA("Accoutrement") then
+                    part:Destroy()
+                elseif part:IsA("Shirt") or part:IsA("Pants") or part:IsA("ShirtGraphic") then
+                    part:Destroy()
+                elseif part:IsA("Decal") then
+                    part.Texture = ""
+                elseif part:IsA("BasePart") then
+                    part.Material = FLAT_MATERIAL
+                    part.Color = Color3.fromRGB(255,255,255)
+                end
+            end)
+            local marker = Instance.new("BoolValue")
+            marker.Name = "_HiddenConnection"
+            marker.Parent = char
+        end
+    end
+
+    local function isPossibleClone(obj)
+        if not obj:IsA("Model") then return false end
+        if obj.Name:find(LP.Name.."_Clone") then return true end
+        local hum = obj:FindFirstChildOfClass("Humanoid")
+        local root = obj:FindFirstChild("HumanoidRootPart")
+        if hum and root then return true end
+        return false
+    end
+
+    local function registerClone(obj)
+        if detectedClones[obj] then return end
+        detectedClones[obj] = true
+        task.spawn(function()
+            hideAvatar(obj)
+        end)
+    end
+
+    -- Detectar clones existentes
+    for _, obj in ipairs(workspace:GetChildren()) do
+        if isPossibleClone(obj) then registerClone(obj) end
+    end
+
+    workspace.ChildAdded:Connect(function(obj)
+        if isPossibleClone(obj) then registerClone(obj) end
+    end)
+
+    workspace.DescendantAdded:Connect(function(obj)
+        local model = obj:FindFirstAncestorOfClass("Model")
+        if model and isPossibleClone(model) then registerClone(model) end
+    end)
+
+    -- Ocultar outfit (Redundante/Parcialmente reemplazado por Anti-Lag)
+    -- Lo dejo así como estaba para no alterar la lógica original del código
+
+    ----------------------------------------------------------
+    -- LOOP AUTO EQUIP
+    ----------------------------------------------------------
+    task.spawn(function()
+        while true do
+            task.wait(0.25)
+            if not AUTO_EQUIP_ACTIVE then continue end
+            local char = LP.Character
+            local bp = LP:FindFirstChild("Backpack")
+            if not char or not bp then continue end
+            local qc = bp:FindFirstChild("Quantum Cloner")
+            if qc then qc.Parent = char end
+            for tool,_ in pairs(TARGET_TOOLS) do
+                local tb = bp:FindFirstChild(tool)
+                if tb then tb.Parent = char end
+            end
+            if qc and qc.Parent == char and qc:IsA("Tool") then
+                pcall(function() qc:Activate() end)
+            end
+        end
+    end)
+
+    ----------------------------------------------------------
+    -- SPEED BOOST
+    ----------------------------------------------------------
+    local SPEED_AMOUNT = 28
+    local speedActive = true
+    speedBtn.Text = "Speed Boost: ON"
+
+    speedBtn.MouseButton1Click:Connect(function()
+        speedActive = not speedActive
+        speedBtn.Text = speedActive and "Speed Boost: ON" or "Speed Boost: OFF"
+    end)
+
+    task.spawn(function()
+        while true do
+            task.wait(0.03)
+            if speedActive then
+                local char = LP.Character
+                if char then
+                    local hum = char:FindFirstChildOfClass("Humanoid")
+                    local root = char:FindFirstChild("HumanoidRootPart")
+                    if hum and root then
+                        local move = hum.MoveDirection
+                        if move.Magnitude > 0 then
+                            root.Velocity = move * SPEED_AMOUNT
+                        end
+                    end
+                end
+            end
+        end
+    end)
+
+    ----------------------------------------------------------
+    -- ESP RAINBOW
+    ----------------------------------------------------------
+    local espActive = false
+    espBtn.MouseButton1Click:Connect(function()
+        espActive = not espActive
+        espBtn.Text = espActive and "ESP: ON" or "ESP: OFF"
+    end)
+
+    local function createEsp(plr)
+        if not plr.Character then return end
+        -- Highlight
+        if not plr.Character:FindFirstChild("ESPHighlight") then
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "ESPHighlight"
+            highlight.Adornee = plr.Character
+            highlight.FillTransparency = 0.6
+            highlight.OutlineTransparency = 0
+            highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+            highlight.Parent = plr.Character
+            task.spawn(function()
+                while highlight and highlight.Parent do
+                    RS.RenderStepped:Wait()
+                    local h,s,v = (tick()*0.5)%1,1,1
+                    highlight.FillColor = Color3.fromHSV(h,s,v)
+                    highlight.OutlineColor = Color3.fromHSV(h,s,v)
+                end
+            end)
+        end
+        -- Nombre jugador
+        if not plr.Character:FindFirstChild("ESPName") then
+            local nameTag = Instance.new("BillboardGui")
+            nameTag.Name = "ESPName"
+            nameTag.Adornee = plr.Character:FindFirstChild("Head") or plr.Character:FindFirstChild("HumanoidRootPart")
+            nameTag.Size = UDim2.new(0, 100, 0, 30)
+            nameTag.StudsOffset = Vector3.new(0,2.5,0)
+            nameTag.AlwaysOnTop = true
+            nameTag.Parent = plr.Character
+
+            local textLabel = Instance.new("TextLabel")
+            textLabel.Size = UDim2.new(1,0,1,0)
+            textLabel.BackgroundTransparency = 1
+            textLabel.Text = plr.Name
+            textLabel.TextColor3 = Color3.fromRGB(255,255,255)
+            textLabel.Font = Enum.Font.GothamBold
+            textLabel.TextSize = 18
+            textLabel.Parent = nameTag
+
+            task.spawn(function()
+                while nameTag and nameTag.Parent do
+                    RS.RenderStepped:Wait()
+                    local h,s,v = (tick()*0.5)%1,1,1
+                    textLabel.TextColor3 = Color3.fromHSV(h,s,v)
+                end
+            end)
+        end
+    end
+
+    RS.RenderStepped:Connect(function()
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= LP then
+                if espActive then
+                    createEsp(plr)
+                else
+                    if plr.Character then
+                        local h = plr.Character:FindFirstChild("ESPHighlight")
+                        if h then h:Destroy() end
+                        local n = plr.Character:FindFirstChild("ESPName")
+                        if n then n:Destroy() end
+                    end
+                end
+            end
+        end
+    end)
+    ----------------------------------------------------------
+    print("Rezzy Hub listo: Anti-Lag + Auto Equip + Hide Clones + Speed Boost + ESP rainbow con nombres. Menu movable.")
+    
+    --== FIN DEL SCRIPT ORIGINAL ==--
+end
+
+-- Lógica de desbloqueo
+redeemBtn.MouseButton1Click:Connect(function()
+    if keyInput.Text == KEY then
+        redeemBtn.Text = "¡DESBLOQUEADO!"
+        redeemBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+        task.wait(1)
+        execute_rezzy_script()
+    else
+        redeemBtn.Text = "Clave Incorrecta"
+        redeemBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+        task.wait(1)
+        redeemBtn.Text = "Redeem Key"
+        redeemBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    end
+end)
+
+-- Mostrar placeholder al deseleccionar
+keyInput.FocusLost:Connect(function(enterPressed)
+    if not enterPressed and keyInput.Text == "" then
+        keyInput.Text = "Introduce la clave aquí..."
+    end
+end)
+
+keyInput.Focused:Connect(function()
+    if keyInput.Text == "Introduce la clave aquí..." then
+        keyInput.Text = ""
+    end
+end)
+
+--== FIN DEL KEY SYSTEM ==--
